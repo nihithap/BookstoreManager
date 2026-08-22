@@ -1,0 +1,76 @@
+<div class="catalog-page">
+  <!-- Filters Bar -->
+  <div class="filters-bar">
+    <div class="filters-container">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search by title or author..."
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+      />
+      <select class="genre-select" [(ngModel)]="selectedGenre" (change)="onGenreChange()">
+        <option value="">All Genres</option>
+        @for (genre of genres; track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+      <button class="btn-search" (click)="onSearch()">Search</button>
+    </div>
+  </div>
+
+  <div class="catalog-container">
+    <h1 class="catalog-title">
+      @if (selectedGenre) { {{ selectedGenre }} Books }
+      @else if (searchTerm) { Results for "{{ searchTerm }}" }
+      @else { All Books }
+    </h1>
+
+    @if (loading) {
+      <div class="books-grid">
+        @for (n of [1,2,3,4,5,6,7,8]; track n) {
+          <div class="book-card skeleton"></div>
+        }
+      </div>
+    } @else if (books.length === 0) {
+      <div class="empty-state">
+        <p>📚 No books found. Try a different search or genre.</p>
+      </div>
+    } @else {
+      <div class="books-grid">
+        @for (book of books; track book.id) {
+          <div class="book-card">
+            <a [routerLink]="['/books', book.id]" class="book-image-link">
+              <img [src]="getImageUrl(book)" [alt]="book.title" class="book-image" loading="lazy" />
+            </a>
+            <div class="book-info">
+              <span class="book-genre">{{ book.genre }}</span>
+              <h3 class="book-title">
+                <a [routerLink]="['/books', book.id]">{{ book.title }}</a>
+              </h3>
+              <p class="book-author">by {{ book.author }}</p>
+              <div class="book-footer">
+                <span class="book-price">₹{{ book.price | number:'1.2-2' }}</span>
+                <div class="book-actions">
+                  <a [routerLink]="['/books', book.id]" class="btn-details">Details</a>
+                  <button class="btn-add-cart" (click)="addToCart(book)">Add to Cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 0">‹ Prev</button>
+          @for (page of pageNumbers; track page) {
+            <button (click)="goToPage(page)" [class.active]="page === currentPage">{{ page + 1 }}</button>
+          }
+          <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages - 1">Next ›</button>
+        </div>
+      }
+    }
+  </div>
+</div>

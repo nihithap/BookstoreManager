@@ -1,0 +1,58 @@
+<div class="cart-page">
+  <div class="cart-container">
+    <h1 class="cart-title">🛒 Your Cart</h1>
+
+    @if (items.length === 0) {
+      <div class="empty-cart">
+        <p>Your cart is empty.</p>
+        <a routerLink="/catalog" class="btn-browse">Browse Books</a>
+      </div>
+    } @else {
+      <div class="cart-layout">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          @for (item of items; track item.book.id) {
+            <div class="cart-item">
+              <img [src]="getImageUrl(item)" [alt]="item.book.title" class="item-image" />
+              <div class="item-details">
+                <h3><a [routerLink]="['/books', item.book.id]">{{ item.book.title }}</a></h3>
+                <p>by {{ item.book.author }}</p>
+                <p class="item-price">₹{{ item.book.price | number:'1.2-2' }}</p>
+              </div>
+              <div class="item-qty">
+                <button (click)="updateQty(item.book.id, item.quantity - 1)">−</button>
+                <span>{{ item.quantity }}</span>
+                <button (click)="updateQty(item.book.id, item.quantity + 1)">+</button>
+              </div>
+              <div class="item-subtotal">₹{{ (item.book.price * item.quantity) | number:'1.2-2' }}</div>
+              <button class="btn-remove" (click)="remove(item.book.id)" title="Remove">✕</button>
+            </div>
+          }
+        </div>
+
+        <!-- Order Summary -->
+        <div class="cart-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal ({{ items.length }} items)</span>
+            <span>₹{{ total | number:'1.2-2' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>{{ total >= 500 ? 'FREE' : '₹50.00' }}</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span>₹{{ (total >= 500 ? total : total + 50) | number:'1.2-2' }}</span>
+          </div>
+          @if (total < 500) {
+            <p class="free-shipping-note">Add ₹{{ (500 - total) | number:'1.2-2' }} more for free shipping!</p>
+          }
+          <a routerLink="/checkout" class="btn-checkout">Proceed to Checkout</a>
+          <a routerLink="/catalog" class="btn-continue">Continue Shopping</a>
+        </div>
+      </div>
+    }
+  </div>
+</div>

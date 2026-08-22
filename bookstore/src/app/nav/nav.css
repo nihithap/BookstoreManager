@@ -1,0 +1,159 @@
+.navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-search {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 1.5rem;
+}
+
+.nav-search input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.nav-search input:focus {
+  border-color: #3b82f6;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.nav-item {
+  color: #475569;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav-item:hover {
+  color: #2563eb;
+}
+
+.active-link {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.72rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 50%;
+  margin-left: 4px;
+  font-weight: 700;
+}
+
+.btn-login {
+  background-color: #2563eb;
+  color: white !important;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+}
+
+.btn-login:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-register {
+  background-color: transparent;
+  color: #2563eb !important;
+  padding: 0.38rem 1rem;
+  border-radius: 6px;
+  border: 1.5px solid #2563eb;
+}
+
+.btn-register:hover {
+  background-color: #eff6ff;
+}
+
+.btn-logout {
+  background-color: transparent;
+  color: #ef4444 !important;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-logout:hover {
+  color: #b91c1c !important;
+}
+
+.admin-link {
+  color: #7c3aed !important;
+  font-weight: 600;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-search {
+    display: none;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    gap: 1rem;
+  }
+  .nav-links.active {
+    display: flex;
+  }
+  .mobile-toggle {
+    display: block;
+  }
+}

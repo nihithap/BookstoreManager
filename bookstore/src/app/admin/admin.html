@@ -1,0 +1,105 @@
+<div class="admin-page">
+  <div class="admin-container">
+    <div class="admin-header">
+      <h1>⚙️ Admin — Book Management</h1>
+      <button class="btn-add" (click)="openAddForm()">+ Add New Book</button>
+    </div>
+
+    @if (successMsg) {
+      <div class="alert-success">{{ successMsg }}</div>
+    }
+
+    <!-- Add / Edit Form -->
+    @if (showForm) {
+      <div class="form-card">
+        <h2>{{ editingBook ? 'Edit Book' : 'Add New Book' }}</h2>
+        @if (errorMsg) { <div class="alert-error">{{ errorMsg }}</div> }
+        <form [formGroup]="bookForm" (ngSubmit)="saveBook()" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Title *</label>
+              <input type="text" formControlName="title" placeholder="Book title" />
+              @if (bookForm.get('title')?.invalid && bookForm.get('title')?.touched) {
+                <span class="field-error">Required</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>Author *</label>
+              <input type="text" formControlName="author" placeholder="Author name" />
+              @if (bookForm.get('author')?.invalid && bookForm.get('author')?.touched) {
+                <span class="field-error">Required</span>
+              }
+            </div>
+            <div class="form-group full">
+              <label>Description *</label>
+              <textarea formControlName="description" rows="3" placeholder="Book description"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Genre *</label>
+              <input type="text" formControlName="genre" placeholder="e.g. Fiction, Science..." />
+            </div>
+            <div class="form-group">
+              <label>Price (₹) *</label>
+              <input type="number" formControlName="price" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Stock *</label>
+              <input type="number" formControlName="stock" min="0" />
+            </div>
+            <div class="form-group full">
+              <label>Book Cover Image</label>
+              <input type="file" accept="image/*" (change)="onFileSelect($event)" class="file-input" />
+              @if (editingBook?.imageUrl) {
+                <img [src]="getImageUrl(editingBook!)" class="current-image" alt="Current cover" />
+                <small>Leave empty to keep existing image</small>
+              }
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn-save" [disabled]="saving">
+              @if (saving) { Saving... } @else { Save Book }
+            </button>
+            <button type="button" class="btn-cancel" (click)="cancelForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    }
+
+    <!-- Books Table -->
+    @if (loading) {
+      <p class="loading-text">Loading books...</p>
+    } @else {
+      <div class="books-table-wrap">
+        <table class="books-table">
+          <thead>
+            <tr>
+              <th>Cover</th>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Genre</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (book of books; track book.id) {
+              <tr>
+                <td><img [src]="getImageUrl(book)" [alt]="book.title" class="table-img" /></td>
+                <td class="book-title-cell">{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td><span class="genre-tag">{{ book.genre }}</span></td>
+                <td>₹{{ book.price | number:'1.2-2' }}</td>
+                <td [class.low-stock]="book.stock < 5">{{ book.stock }}</td>
+                <td class="actions-cell">
+                  <button class="btn-edit" (click)="openEditForm(book)">Edit</button>
+                  <button class="btn-delete" (click)="deleteBook(book)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

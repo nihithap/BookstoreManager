@@ -1,0 +1,54 @@
+@if (loading) {
+  <div class="detail-loading">Loading book details...</div>
+} @else if (!book) {
+  <div class="not-found">
+    <h2>Book not found</h2>
+    <a routerLink="/catalog">← Back to Catalog</a>
+  </div>
+} @else {
+  <div class="detail-page">
+    <div class="detail-container">
+      <a routerLink="/catalog" class="back-link">← Back to Catalog</a>
+
+      <div class="detail-grid">
+        <!-- Book Image -->
+        <div class="detail-image-col">
+          <img [src]="getImageUrl()" [alt]="book.title" class="detail-image" />
+          @if (book.stock === 0) {
+            <div class="out-of-stock-badge">Out of Stock</div>
+          }
+        </div>
+
+        <!-- Book Info -->
+        <div class="detail-info-col">
+          <span class="detail-genre">{{ book.genre }}</span>
+          <h1 class="detail-title">{{ book.title }}</h1>
+          <p class="detail-author">by <strong>{{ book.author }}</strong></p>
+
+          <div class="detail-price">₹{{ book.price | number:'1.2-2' }}</div>
+
+          <p class="detail-description">{{ book.description }}</p>
+
+          @if (book.stock > 0) {
+            <div class="detail-actions">
+              <div class="quantity-control">
+                <button (click)="quantity = quantity > 1 ? quantity - 1 : 1">−</button>
+                <span>{{ quantity }}</span>
+                <button (click)="quantity = quantity < book.stock ? quantity + 1 : quantity">+</button>
+              </div>
+              <div class="action-buttons">
+                <button class="btn-add-cart" (click)="addToCart()" [disabled]="addedToCart">
+                  @if (addedToCart) { ✓ Added! } @else { 🛒 Add to Cart }
+                </button>
+                <button class="btn-buy-now" (click)="buyNow()">Buy Now</button>
+              </div>
+            </div>
+            <p class="stock-info">{{ book.stock }} copies available</p>
+          } @else {
+            <p class="out-of-stock-text">Currently out of stock</p>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,23 @@
+<div class="account-page">
+  <div class="account-container">
+    <h1>My Account</h1>
+    @if (user) {
+      <div class="profile-card">
+        <div class="avatar">{{ user.username.charAt(0).toUpperCase() }}</div>
+        <div class="profile-info">
+          <h2>{{ user.username }}</h2>
+          <p>{{ user.email }}</p>
+          <span class="role-badge" [class.admin-badge]="user.role === 'ADMIN'">{{ user.role }}</span>
+        </div>
+      </div>
+      <div class="quick-links">
+        <a routerLink="/orders" class="quick-link">📦 View Order History</a>
+        <a routerLink="/catalog" class="quick-link">📚 Browse Books</a>
+        <a routerLink="/cart" class="quick-link">🛒 My Cart</a>
+        @if (user.role === 'ADMIN') {
+          <a routerLink="/admin" class="quick-link admin-link">⚙️ Admin Panel</a>
+        }
+      </div>
+    }
+  </div>
+</div>

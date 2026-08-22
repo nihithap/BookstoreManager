@@ -1,0 +1,43 @@
+<nav class="navbar">
+  <div class="nav-container">
+    <!-- Brand Logo -->
+    <a routerLink="/" class="nav-logo">📚 PageTurner</a>
+
+    <!-- Global Search Bar -->
+    <div class="nav-search">
+      <input
+        type="text"
+        placeholder="Search books, authors, genres..."
+        (input)="onSearchInputChange($event)"
+      />
+    </div>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links" [class.active]="isMenuOpen">
+      <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact:true}" class="nav-item" (click)="closeMenu()">Home</a>
+      <a routerLink="/catalog" routerLinkActive="active-link" class="nav-item" (click)="closeMenu()">Catalog</a>
+
+      @if (isLoggedIn) {
+        <a routerLink="/cart" routerLinkActive="active-link" class="nav-item cart-item" (click)="closeMenu()">
+          🛒 Cart
+          @if (cartItemCount > 0) {
+            <span class="badge">{{ cartItemCount }}</span>
+          }
+        </a>
+        <a routerLink="/orders" routerLinkActive="active-link" class="nav-item" (click)="closeMenu()">My Orders</a>
+        @if (isAdmin) {
+          <a routerLink="/admin" routerLinkActive="active-link" class="nav-item admin-link" (click)="closeMenu()">Admin</a>
+        }
+        <button class="nav-item btn-logout" (click)="logout()">Logout ({{ username }})</button>
+      } @else {
+        <a routerLink="/login" routerLinkActive="active-link" class="nav-item btn-login" (click)="closeMenu()">Login</a>
+        <a routerLink="/register" routerLinkActive="active-link" class="nav-item btn-register" (click)="closeMenu()">Register</a>
+      }
+    </div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-toggle" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+      ☰
+    </button>
+  </div>
+</nav>
